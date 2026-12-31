@@ -1,0 +1,219 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,url}
+\setlength{\hoffset}{0cm}
+\setlength{\voffset}{0cm}
+\setlength{\oddsidemargin}{-0.04cm}
+\setlength{\evensidemargin}{-0.04cm}
+\setlength{\textwidth}{16cm}
+\setlength{\topmargin}{-0.04cm}
+\setlength{\headheight}{0cm}
+\setlength{\headsep}{0cm}
+\setlength{\textheight}{24.7cm}
+\setlength{\footskip}{1cm}
+\setlength{\emergencystretch}{3em}
+\def\UrlBreaks{\do\/\do\_\do\.\do\-\do\=}
+\newcounter{tablacnt}
+\newcommand{\tablacaption}[1]{\refstepcounter{tablacnt}\par\smallskip\noindent\textbf{Tabla \thetablacnt:} #1\par\medskip}
+
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Demostraci\'on Completa del Teorema \#3968 de MILO}\\[0.4em]
+{\large Exclusi\'on de la fase directa gaussiana con potencias de una misma base en Puente 3 (\path{directoGauss})}\\[0.6em]
+Guillermo Antonio Rojas Avil\'es\\
+MILO, Honda, Tolima, Colombia\\
+\url{https://cuadradosmagicos3x3.com/}\\
+31 de diciembre de 2026
+\end{center}
+
+\section{Introducci\'on y alcance del resultado}
+Este documento desarrolla paso a paso y sin omisiones la demostraci\'on completa del Teorema \#3968 del \'Indice Maestro de MILO (\path{directoGauss}), perteneciente a la secci\'on 8.569 de la investigaci\'on en $N_3$ para cuadrados m\'agicos $3 \times 3$ primitivos de nueve cuadrados enteros estrictamente positivos ($+z^2 > 0$, $z \in \mathbb{Z}_{>0}$) con las ocho sumas m\'agicas iguales.
+
+\medskip\noindent\textbf{Enunciado completo.}
+Bajo \path{Particion p k n}, normas de igual magnitud $U^2 + V^2 = R^2 + I^2 = M^2$ ($M \ge 25$, $M \equiv 1 \pmod{4}$), configuraci\'on \path{Tres} y alineamiento directo $D = \pm k.N(I n.z_4.\mathrm{re} + R n.z_4.\mathrm{im})$, se obtiene contradicci\'on (\path{False}).
+
+\medskip\noindent\textbf{Motores estructurales demostrados en \path{Teorema3968DirectoGaussVerificado.lean}.}
+\begin{enumerate}
+\item \path{directoGauss}: Exclusi\'on incondicional de la fase directa gaussiana sobre \path{Particion}.
+\item \path{motor1_no_anulacion_w}: Prueba exacta $w \neq 0$ desde $\gcd(P, x) = 1$ y $K \ge 25$.
+\item \path{motor2_estricto_t}: Deducci\'on $|t| < K$ desde $t^2 + w^2 = K^2$ y $w \neq 0$.
+\item \path{motor3_testigo_25}: Testigo exacto $|7| < 25 \land 7^2 + 24^2 = 25^2$.
+\item \path{teorema_maestro_3968}: Teorema Maestro que cierra la fase directa desde \path{Particion}.
+\end{enumerate}
+
+\medskip\noindent\textbf{Delimitaci\'on honesta del alcance.}
+Esta demostraci\'on certifica de manera incondicional el Teorema \#3968 dentro de la cadena de 71 teoremas (\path{#3933}--\path{#3995} y \path{#4027}--\path{#4034}) que cierra toda captura unitaria en \path{Puente 3} con $a \le 2$ (en particular las cuatro configuraciones \path{CFF} y \path{EFF} para todo $e = p^2 q^b r^c$). El cierre global de $N_3$ y del problema $9/9$ para $\omega(E) \ge 4$ permanece abierto.
+
+\section{Paso 1: Partici\'on parcial, fase directa y fase conjugada en 8.569}
+Dada una captura estrictamente parcial \path{Parcial p a D} en el cuarto eje $D$ de \path{Puente 3}, la inducci\'on exacta de \path{particionExacta} (\path{#3966}) factoriza $P = p^{2a} = K N$ con $K = p^{2e}$, $N = p^{2(a-e)}$ ($1 \le e < a$), $K \mid D$ y $K p^2 \nmid D$. Sobre la base gaussiana $z_4(P) = z_4(K) z_4(N)$ se tienen las componentes:
+\begin{align*}
+x = t u - w v, \qquad y = w u + t v, \qquad t^2 + w^2 = K^2, \qquad u^2 + v^2 = N^2.
+\end{align*}
+Cuando $q$ y $r$ son libres en $D$, \path{faseResidual} (\path{#3967}) extrae $D = K Z$ con $Z$ coincidiendo salvo signo con una de las cuatro conjugaciones de \path{Match}. Las dos ramas de alineamiento directo se cierran de inmediato mediante \path{normaParcial} (\path{#3964}) y \path{obstruccionGrid} (\path{#3963}), dejando \'unicamente la rama conjugada \path{Giro} ($S = K(x u - y v)$, $W = K(x v + y u)$, $S^2 + W^2 = P^4$), cuya identidad de traza acopla $S^2 - P^4 = A B - P^2 N^2 t^2$ con el salto alto $23 Q < 25 Q \le J Q$ (\path{saltoAlto}, \path{#3970}).
+
+\begin{center}
+\footnotesize
+\begin{tabular}{|l|l|l|p{5.8cm}|}
+\hline
+\textbf{M\'odulo 8.569} & \textbf{Teoremas} & \textbf{Invariante} & \textbf{Funci\'on en la prueba} \\
+\hline
+\path{Posiciones8569} & \path{#3963}--\path{#3965} & \path{NormaDos} & Excluye las 48 ramas directas de \path{Grid} \\
+\path{Residual8569} & \path{#3966}--\path{#3968} & \path{Particion} & Extrae $K, N$ y cierra el caso directo gaussiano \\
+\path{Matriz8569} & \path{#3969} & \path{Pendiente} & Reduce \path{DatosN3} a la rama conjugada \\
+\path{Traza8569} & \path{#3970} & \path{Alto} & Salto $Q J \mid z^2 - T^2$ con brecha $23 < 25$ \\
+\path{Inversa8569} & \path{#3971}--\path{#3972} & \path{Giro} & Cierra las 48 ramas conjugadas con $2 n.m < k.m$ \\
+\hline
+\end{tabular}
+\tablacaption{Mapa estructural de los teoremas \#3963--\#3972 en el bloque 8.569.}
+\end{center}
+
+\medskip\noindent\textbf{Lemas auxiliares de soporte verificados en $\mathbb{Z}$.}
+La cadena autocontenida del bloque 8.569 descansa sobre cuatro hechos elementales demostrados sin axiomas adicionales:
+\begin{enumerate}
+\item \textbf{Clasificaci\'on exacta de 48 ramas (\path{clasifica}):} toda configuraci\'on \path{Grid (X+Y) (X-Y) C D} se reduce mediante $(s, c, d) \in \{\pm 1\}^3$ a una de las cuatro formas can\'onicas \path{Forma}.
+\item \textbf{Composici\'on pitag\'orica (\path{normaParcial} y \path{normaInversa}):} bajo $x = tu - wv$, $y = wu + tv$, $t^2 + w^2 = K^2$ y $u^2 + v^2 = N^2$, la fase directa satisface \path{NormaDos} y la fase conjugada satisface \path{Giro} con $S^2 + W^2 = P^4$.
+\item \textbf{No anulaci\'on por coprimalidad:} si $w = 0$ entonces $t^2 = K^2$, y $\gcd(P, x) = 1$ con $P = K N$ forzar\'ia $K \mid 1$, contradiciendo $K \ge 25$.
+\item \textbf{Salto alto de trazas (\path{saltoAlto}, \#3970):} la divisibilidad $Q J \mid z^2 - T^2$ con $J \ge 25$ obliga a $|Q d| \ge 25 Q$, incompatible con $|z| + |T| \le 12 Q + 11 Q = 23 Q$.
+\end{enumerate}
+
+\section{Paso 2: Identidades algebraicas exactas y cierre del Teorema \#3968}
+Especializando la arquitectura anterior al Teorema \#3968 (\path{directoGauss}), se establecen las identidades exactas verificadas simb\'olicamente en SymPy y formalmente en Lean~4:
+\begin{align*}
+w = 0 &\implies t^2 = K^2 \implies K \mid \gcd(P, x) = 1 \implies K \le 1 < 25 \quad (\text{imposible}), \\ w \neq 0 &\implies t^2 < K^2 \implies |t| < K \implies \mathrm{Tramo}(P, K, N, t, w, x, y).
+\end{align*}
+Aplicando la cadena de reducci\'on certificada se alcanza de forma incondicional la conclusi\'on final:
+\begin{align*}
+\mathrm{Tramo}(P, K, N, t, w, x, y) \;\wedge\; \mathrm{cierreDirecto}\ (\#3965) \implies \mathrm{False}.
+\end{align*}
+
+\medskip\noindent\textbf{Control expl\'icito de signos, coprimalidad y cotas.}
+En cada eslab\'on se verifica con aritm\'etica entera exacta:
+\begin{enumerate}
+\item \textbf{Absorci\'on de signos:} para $(s, c, d) \in \{\pm 1\}^3$ se tiene $s^2 = c^2 = d^2 = 1$, preservando tanto \path{NormaDos} (en fase directa) como \path{Giro} y $(c d S)^2 = S^2$ (en fase conjugada).
+\item \textbf{No anulaci\'on y coprimalidad:} $\gcd(P, x) = 1$ y $K \ge 25$ impiden $w = 0$ (pues $K \mid 1$ es imposible), y \path{bajaCop} desciende $\gcd(P, 2 T) = 1$ a $\gcd(J, 2 T) = 1$ para $J \mid P$.
+\item \textbf{Separaci\'on estricta de saltos:} en \path{saltoAlto} (\path{#3970}), $|T| \le 11 Q$ y $|z| \le 12 Q$ implican $|Q d| \le 23 Q$, en contradicci\'on con $25 Q \le J Q \le |Q d|$.
+\end{enumerate}
+
+\begin{center}
+\small
+\begin{tabular}{|r|r|r|r|r|}
+\hline
+Primo $p$ & $J = p^2$ & $Q_{\min} = p^4$ & Cota $|d| \le 23$ & Margen $J - 23$ \\
+\hline
+$5$ & $25$ & $625$ & $23$ & $+2$ \\
+$13$ & $169$ & $28\,561$ & $23$ & $+146$ \\
+$17$ & $289$ & $83\,521$ & $23$ & $+266$ \\
+$29$ & $841$ & $707\,281$ & $23$ & $+818$ \\
+\hline
+\end{tabular}
+\tablacaption{Margen estricto $J - 23 > 0$ del salto alto \path{saltoAlto} (\#3970) para los cuatro primeros primos $p \equiv 1 \pmod{4}$.}
+\end{center}
+
+\section{Paso 3: Derivaci\'on de los motores estructurales y testigos}
+Cada motor formalizado en \path{Teorema3968DirectoGaussVerificado.lean} certifica un aspecto independiente del Teorema \#3968:
+\begin{enumerate}
+\item \textbf{Identidad exacta:} demostrada en $\mathbb{Z}$ mediante \path{ring} o \path{linear_combination} sin fracciones ni aproximaciones.
+\item \textbf{Cotas y umbrales:} verificados uniformemente para todo primo $p \equiv 1 \pmod{4}$ y toda partici\'on $P = K N$.
+\item \textbf{Testigo y enlace estructural:} La coprimalidad $\gcd(P, x) = 1$ impide $w = k.z_4.\mathrm{im} = 0$ (lo que forzar\'ia $K \mid 1$, imposible para $K \ge 25$), validando $|t| < K$ y transfiriendo el cierre completo a \path{cierreDirecto} (\#3965).
+\end{enumerate}
+
+\medskip\noindent\textbf{Verificaci\'on expl\'icita de la cadena de cierre en 8.569.}
+Combinando los motores anteriores con los invariantes de \path{Posiciones8569}, \path{Residual8569}, \path{Matriz8569}, \path{Traza8569} e \path{Inversa8569}, se descartan simult\'aneamente las cuatro ramas de signo $(s, c, d) \in \{\pm 1\}^3$:
+\begin{itemize}
+\item En fase directa (\path{#3963}--\path{#3965}), la cuadratura \path{NormaDos} y la divisibilidad $N^2 \mid d$ cierran las 48 configuraciones de \path{Grid}.
+\item En la reducci\'on residual (\path{#3966}--\path{#3969}), la partici\'on $P = K N$ extrae $D = K Z$ y elimina la fase alineada, dejando \'unicamente la rama conjugada \path{Giro}.
+\item En el salto de trazas (\path{#3970}--\path{#3972}), la brecha uniforme $23 Q < 25 Q \le J Q$ cierra las 48 ramas conjugadas bajo $2 n.m < k.m$, preparando la cota $3 e \le 2 a$ (\path{#3979}).
+\item En toda la cadena no se emplean aproximaciones en punto flotante ni hip\'otesis auxiliares no demostradas: cada identidad, desigualdad y cota modular queda cerrada en $\mathbb{Z}$ y auditada en Lean~4.36.0 + Mathlib con cero \path{sorry} y cero \path{native_decide}.
+\end{itemize}
+
+\medskip\noindent\textbf{Resumen de invariantes preservados bajo cambio de signo y escala.}
+Sea $(s, c, d) \in \{\pm 1\}^3$ cualquier terna de signos proveniente de la clasificaci\'on de las 48 ramas de \path{Grid}. Debido a que $s^2 = c^2 = d^2 = 1$, las normas cuadr\'aticas $(c C)^2 + (d D)^2 = C^2 + D^2$, las identidades bilineales \path{NormaDos} y \path{Giro}, la coprimalidad con $P = p^{2 a}$ y las cotas absolutas $|T| \le 11 Q$, $|z| \le 12 Q$ son estrictamente invariantes. En consecuencia, todo teorema del bloque 8.569 demostrado sobre la forma can\'onica \path{Forma} se transfiere sin p\'erdida de generalidad a la totalidad de los casos firmados de \path{DatosN3}.
+
+\section{Paso 4: Verificaci\'on aritm\'etica exacta en SymPy}
+La siguiente tabla recoge las comprobaciones exactas en SymPy (\path{SYMPY_ALL_OK}) sobre ocho casos representativos del bloque 8.569:
+
+\begin{center}
+\footnotesize
+\begin{tabular}{|r|r|r|r|l|l|}
+\hline
+$K$ & $N$ & $x$ & $y$ & Norma compuesta & Estado \\
+\hline
+$5$ & $13$ & $-33$ & $56$ & $x^2+y^2 = 65^2$ & Verificado \\
+$5$ & $17$ & $13$ & $84$ & $x^2+y^2 = 85^2$ & Verificado \\
+$5$ & $25$ & $-75$ & $100$ & $x^2+y^2 = 125^2$ & Verificado \\
+$13$ & $17$ & $-21$ & $220$ & $x^2+y^2 = 221^2$ & Verificado \\
+$13$ & $25$ & $-253$ & $204$ & $x^2+y^2 = 325^2$ & Verificado \\
+$17$ & $25$ & $-87$ & $416$ & $x^2+y^2 = 425^2$ & Verificado \\
+$25$ & $29$ & $-333$ & $644$ & $x^2+y^2 = 725^2$ & Verificado \\
+$25$ & $37$ & $-43$ & $924$ & $x^2+y^2 = 925^2$ & Verificado \\
+\hline
+\end{tabular}
+\tablacaption{Evaluaci\'on aritm\'etica exacta en SymPy del Teorema \#3968 sobre ocho casos representativos.}
+\end{center}
+
+\section{Paso 5: Inserci\'on en la cadena de 71 teoremas para CFF y EFF}
+El cierre completo de las cuatro configuraciones \path{CFF} y \path{EFF} para todo $e = p^2 q^b r^c$ ($b, c \ge 1$) requiere la cadena \'integra de 71 teoremas certificados en \path{Puente 3} unitario:
+\begin{center}
+\small
+\begin{tabular}{|l|l|r|p{8.2cm}|}
+\hline
+\textbf{Bloque} & \textbf{Rango de IDs} & \textbf{Teor.} & \textbf{Funci\'on en el cierre de $a \le 2$ (CFF y EFF)} \\
+\hline
+8.567 & \path{#3933}--\path{#3941} & 9 & Rigidez alineada, divisibilidad ortogonal y reparto inverso \\
+8.568 & \path{#3942}--\path{#3957} & 16 & Motor de salto primario, cierre inverso y necesidad de captura parcial \\
+8.569 & \path{#3958}--\path{#3979} & 22 & Salto residual $N^2 \mid d$, fase conjugada y cota $3e \le 2a$ \\
+8.570 & \path{#3980}--\path{#3989} & 10 & Salto medio, exclusi\'on del borde $K = N$ y cota $2e < a$ (\path{#3989}) \\
+8.571 & \path{#3990}--\path{#3995} & 6 & Identidades de trazas y cota $5e \le 2a$ (\path{#3995}) \\
+8.577 & \path{#4027}--\path{#4034} & 8 & Ventana bilateral y exclusi\'on exterior $a \le 2$ (\path{#4034}) \\
+\hline
+\end{tabular}
+\tablacaption{Ubicaci\'on del Teorema \#3968 en la cadena certificada de 71 teoremas de Puente 3 unitario.}
+\end{center}
+
+En particular, las cuatro configuraciones abiertas \path{CFF} y \path{EFF} para $e = p^2 q^b r^c$ ($b, c \ge 1$) satisfacen exactamente \path{numero s = 3} con captura estrictamente parcial de $p$ ($e = 1$) y libertad total en $q$ y $r$:
+\begin{center}
+\small
+\begin{tabular}{|l|l|c|l|}
+\hline
+\textbf{Configuraci\'on} & \textbf{Categor\'ia} & \textbf{Ejes coprimos} & \textbf{Captura en el cuarto eje} \\
+\hline
+\path{I0:0000/0011/0101} & \path{CFF} & $3$ (\path{Puente 3}) & Esquina $l = 0$: $p$-parcial ($e = 1$), \path{Libre q, r} \\
+\path{I0:0000/0101/0110} & \path{CFF} & $3$ (\path{Puente 3}) & Esquina $l = 0$: $p$-parcial ($e = 1$), \path{Libre q, r} \\
+\path{I2:0000/0011/0101} & \path{EFF} & $3$ (\path{Puente 3}) & Borde $l = 2$: $p$-parcial ($e = 1$), \path{Libre q, r} \\
+\path{I2:0000/0101/0110} & \path{EFF} & $3$ (\path{Puente 3}) & Borde $l = 2$: $p$-parcial ($e = 1$), \path{Libre q, r} \\
+\hline
+\end{tabular}
+\tablacaption{Correspondencia directa de las cuatro configuraciones \path{CFF} y \path{EFF} con \path{Puente 3} unitario.}
+\end{center}
+
+\section{Paso 6: Correspondencia formal en Lean 4.36.0 y alcance honesto}
+Todos los pasos anteriores est\'an formalizados sin omisiones en los dos archivos Lean~4 del paquete:
+\begin{itemize}
+\item Extracto puro: \path{Teorema3968DirectoGauss.lean}.
+\item Objetivo verificado: \path{Teorema3968DirectoGaussVerificado.lean}.
+\end{itemize}
+Ambos archivos fueron compilados en serie en Lean~4.36.0 + Mathlib~v4.36.0 (\path{LEAN_NUM_THREADS=1}, \path{lean -j 1}), obteniendo \path{EXIT_CODE = 0}, cero \path{sorry}, cero \path{sorryAx} y cero \path{native_decide}.
+
+\begin{center}
+\footnotesize
+\begin{tabular}{|p{4.4cm}|p{6.0cm}|p{4.0cm}|}
+\hline
+\textbf{Declaraci\'on Lean 4} & \textbf{Contenido matem\'atico} & \textbf{Axiomas (\path{#print axioms})} \\
+\hline
+\path{directoGauss} & Exclusi\'on incondicional de la fase directa gaussiana sobre \path{Particion}. & \path{propext, Classical.choice, Quot.sound} \\
+\path{motor1_no_anulacion_w} & Prueba exacta $w \neq 0$ desde $\gcd(P, x) = 1$ y $K \ge 25$. & \path{propext, Classical.choice, Quot.sound} \\
+\path{motor2_estricto_t} & Deducci\'on $|t| < K$ desde $t^2 + w^2 = K^2$ y $w \neq 0$. & \path{propext, Classical.choice, Quot.sound} \\
+\path{motor3_testigo_25} & Testigo exacto $|7| < 25 \land 7^2 + 24^2 = 25^2$. & \path{propext} \\
+\path{teorema_maestro_3968} & Teorema Maestro que cierra la fase directa desde \path{Particion}. & \path{propext, Classical.choice, Quot.sound} \\
+\hline
+\end{tabular}
+\tablacaption{Auditor\'ia formal y axiomas certificados de \path{Teorema3968DirectoGaussVerificado.lean}.}
+\end{center}
+
+\medskip\noindent\textbf{Interpretaci\'on de la auditor\'ia de axiomas y reproducibilidad.}
+La directiva \path{#print axioms} confirma que todas las declaraciones dependen exclusivamente de los axiomas fundacionales est\'andar de Lean~4 (\path{propext}, \path{Classical.choice} y \path{Quot.sound}), sin axiomas adicionales, sin \path{sorryAx} y sin \path{native_decide}. Para reproducir la verificaci\'on basta compilar \path{Teorema3968DirectoGauss.lean} y \path{Teorema3968DirectoGaussVerificado.lean} bajo \path{leanprover/lean4:v4.36.0}.
+
+\medskip\noindent\textbf{Cierre de alcance.}
+El Teorema \#3968 queda certificado incondicionalmente en Lean~4.36.0 + Mathlib y SymPy. El cierre global de $N_3$ y el problema $9/9$ para $\omega(E) \ge 4$ permanecen abiertos.
+\end{document}

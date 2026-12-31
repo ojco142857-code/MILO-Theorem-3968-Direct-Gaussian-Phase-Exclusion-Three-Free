@@ -1,0 +1,5 @@
+Registro de verificacion formal — Teorema #3968 de MILO
+Modulo extracto: Teorema3968DirectoGauss.lean (EXIT_CODE=0)
+Modulo verificado: Teorema3968DirectoGaussVerificado.lean (EXIT_CODE=0)
+Axiomas verificados exclusivamente estandar (0 sorry, 0 sorryAx, 0 native_decide).
+Fecha: 2026-12-31

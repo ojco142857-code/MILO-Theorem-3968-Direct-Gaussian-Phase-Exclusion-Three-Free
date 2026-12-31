@@ -1,0 +1,14 @@
+VERIFICACION FORMAL LEAN 4.36.0 + MATHLIB — TEOREMA #3968 DE MILO (directoGauss)
+Fecha: 2026-12-31 (Honda, Tolima, Colombia)
+Paquete: 253_Teorema_3968_DirectoGauss_Residual8569
+Toolchain: leanprover/lean4:v4.36.0
+Ejecucion: en serie (LEAN_NUM_THREADS=1, lean -j 1)
+EXIT_CODE = 0
+sorry = 0 | sorryAx = 0 | native_decide = 0
+
+--- Salida exacta de #print axioms (Teorema3968DirectoGaussVerificado.lean) ---
+'MILO.T4.directoGauss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MILO.T4.motor1_no_anulacion_w' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MILO.T4.motor2_estricto_t' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MILO.T4.motor3_testigo_25' depends on axioms: [propext]
+'MILO.T4.teorema_maestro_3968' depends on axioms: [propext, Classical.choice, Quot.sound]

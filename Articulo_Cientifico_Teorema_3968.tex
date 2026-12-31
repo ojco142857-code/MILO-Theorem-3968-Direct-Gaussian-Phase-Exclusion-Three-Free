@@ -1,0 +1,169 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,url}
+\setlength{\hoffset}{0cm}
+\setlength{\voffset}{0cm}
+\setlength{\oddsidemargin}{-0.04cm}
+\setlength{\evensidemargin}{-0.04cm}
+\setlength{\textwidth}{16cm}
+\setlength{\topmargin}{-0.04cm}
+\setlength{\headheight}{0cm}
+\setlength{\headsep}{0cm}
+\setlength{\textheight}{24.7cm}
+\setlength{\footskip}{1cm}
+\setlength{\emergencystretch}{3em}
+\def\UrlBreaks{\do\/\do\_\do\.\do\-\do\=}
+\newcounter{tablacnt}
+\newcommand{\tablacaption}[1]{\refstepcounter{tablacnt}\par\smallskip\noindent\textbf{Tabla \thetablacnt:} #1\par\medskip}
+
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Exclusi\'on de la fase directa gaussiana con potencias de una misma base en Puente 3}\\[0.4em]
+{\large Teorema \#3968 del \'Indice Maestro de MILO (\path{directoGauss})}\\[0.6em]
+Guillermo Antonio Rojas Avil\'es\\
+MILO, Honda, Tolima, Colombia\\
+\url{https://cuadradosmagicos3x3.com/}\\
+31 de diciembre de 2026
+\end{center}
+
+\begin{abstract}
+En el problema abierto de existencia de un cuadrado m\'agico $3 \times 3$ primitivo formado por nueve cuadrados enteros estrictamente positivos y distintos con las ocho sumas m\'agicas iguales, el Proyecto MILO analiza los centros triprimos $E = p^{2a} q^{2b} s^{2c}$ ($N_3$) seg\'un el n\'umero de parejas opuestas coprimas con el centro. Dentro de la rama de Puente 3 (tres parejas coprimas y un \'unico eje capturado), la secci\'on 8.569 cierra por completo la fase directa parcial, extrae la partici\'on exacta y la fase residual gaussiana, y establece el motor de salto de trazas que conduce a la cota $3e \le 2a$. En este trabajo se presenta, demuestra y certifica formalmente el Teorema \#3968 del \'Indice Maestro de MILO (\path{directoGauss}), pieza de la cadena certificada de 71 teoremas (\#3933--\#3995 y \#4027--\#4034) que demuestra incondicionalmente $2e < a$ (\#3989), $5e \le 2a$ (\#3995) y la exclusi\'on exterior $a \le 2$ (\#4034), cerrando las cuatro configuraciones CFF y EFF para todo $e = p^2 q^b r^c$. Se demuestran adem\'as los motores estructurales asociados con doble verificaci\'on independiente en SymPy y Lean 4.36.0 + Mathlib (cero \path{sorry}, cero \path{sorryAx}, sin \path{native_decide} y solo axiomas est\'andar), delimitando con honestidad que el cierre global de $N_3$ y de $\omega(E) \ge 4$ permanece abierto.
+\end{abstract}
+
+\noindent\textbf{Palabras clave:} cuadrado m\'agico de cuadrados $3 \times 3$, rama $N_3$, Puente 3, bloque 8.569, fase residual, trazas gaussianas, Lean 4.36.0, Mathlib, SymPy.
+
+\section{Introducci\'on y alcance del resultado}
+El problema de determinar si existe un cuadrado m\'agico $3 \times 3$ primitivo de nueve cuadrados enteros estrictamente positivos ($+z^2 > 0$, $z \in \mathbb{Z}_{>0}$) y distintos, con las ocho sumas m\'agicas iguales, es uno de los problemas diof\'anticos cl\'asicos abiertos~\cite{Bremner1999,Cain2019,RomeYamagishi2021,AuelSinger2023}. En el Proyecto MILO, cerrados los casos $N_1$ y $N_2$, la rama $N_3$ analiza los centros $E = p^{2a} q^{2b} s^{2c}$ ($p, q, s \equiv 1 \pmod{4}$ primos distintos, $a, b, c \ge 1$) clasificados por el n\'umero de ejes coprimos con $E$ (\path{numero s} $\in \{0, 1, 2, 3, 4\}$).
+
+El Teorema \#3968 (\path{directoGauss}, origen \path{FORMAL_N3/Residual8569.lean}, L130--L163) integra la cadena certificada de 71 teoremas (\path{#3933}--\path{#3995} y \path{#4027}--\path{#4034}) en \path{Puente 3} unitario, la cual demuestra incondicionalmente $2e < a$ (\path{#3989}), $5e \le 2a$ (\path{#3995}) y la exclusi\'on exterior $a \le 2$ (\path{#4034}).
+
+\medskip\noindent\textbf{Enunciado formal (Teorema \#3968 — \path{directoGauss}).}
+Bajo \path{Particion p k n}, normas de igual magnitud $U^2 + V^2 = R^2 + I^2 = M^2$ ($M \ge 25$, $M \equiv 1 \pmod{4}$), configuraci\'on \path{Tres} y alineamiento directo $D = \pm k.N(I n.z_4.\mathrm{re} + R n.z_4.\mathrm{im})$, se obtiene contradicci\'on (\path{False}).
+
+\medskip\noindent\textbf{Delimitaci\'on honesta del alcance.}
+El Teorema \#3968 cierra de forma 100\,\% incondicional el resultado algebraico exacto declarado en su enunciado dentro del bloque 8.569 de \path{Puente 3} en $N_3$, sosteniendo el cierre certificado de toda captura unitaria con $a \le 2$ (y en particular de las cuatro configuraciones \path{CFF} y \path{EFF} para todo $e = p^2 q^b r^c$). Por s\'i solo no cierra el problema global de $N_3$ (tramo $0 < 5e \le 2a$ en \path{Puente 3} unitario, captura compuesta parcial en \path{Puente 3}, y ramas parciales de \path{Puente 2} y \path{Puente 1}) ni el problema $9/9$ con $\omega(E) \ge 4$.
+
+\section{Marco algebraico y derivaci\'on del Teorema \#3968}
+En el bloque 8.569, la reducci\'on diof\'antica exacta del Teorema \#3968 descansa en las relaciones verificadas simb\'olicamente en SymPy y formalmente en Lean~4:
+\begin{align*}
+w = 0 &\implies t^2 = K^2 \implies K \mid \gcd(P, x) = 1 \implies K \le 1 < 25 \quad (\text{imposible}), \\ w \neq 0 &\implies t^2 < K^2 \implies |t| < K \implies \mathrm{Tramo}(P, K, N, t, w, x, y).
+\end{align*}
+Combinando estas identidades con los motores del bloque 8.569 se alcanza de forma incondicional la conclusi\'on final:
+\begin{align*}
+\mathrm{Tramo}(P, K, N, t, w, x, y) \;\wedge\; \mathrm{cierreDirecto}\ (\#3965) \implies \mathrm{False}.
+\end{align*}
+
+\medskip\noindent\textbf{Necesidad de hip\'otesis, testigos y enlace estructural.}
+La coprimalidad $\gcd(P, x) = 1$ impide $w = k.z_4.\mathrm{im} = 0$ (lo que forzar\'ia $K \mid 1$, imposible para $K \ge 25$), validando $|t| < K$ y transfiriendo el cierre completo a \path{cierreDirecto} (\#3965).
+
+\section{Estructura de la cadena de 71 teoremas y conexi\'on con CFF y EFF}
+Dentro del Proyecto MILO, el cierre incondicional de toda captura unitaria en \path{Puente 3} con exponente $a \le 2$ (que excluye las cuatro configuraciones \path{CFF} y \path{EFF} para todo $e = p^2 q^b r^c$ con $b, c \ge 1$) se articula en seis bloques consecutivos de Lean~4:
+
+\begin{center}
+\small
+\begin{tabular}{|l|l|r|p{8.2cm}|}
+\hline
+\textbf{Bloque} & \textbf{Rango de IDs} & \textbf{Teor.} & \textbf{Contribuci\'on estructural en Puente 3 unitario} \\
+\hline
+8.567 & \path{#3933}--\path{#3941} & 9 & Rigidez del modelo alineado (48 ramas), divisibilidad ortogonal y reparto inverso \\
+8.568 & \path{#3942}--\path{#3957} & 16 & Motor de salto primario, cierre inverso y exclusi\'on de captura completa \\
+8.569 & \path{#3958}--\path{#3979} & 22 & Reducci\'on parcial unitaria a la fase conjugada y cota $3e \le 2a$ \\
+8.570 & \path{#3980}--\path{#3989} & 10 & Salto medio, exclusi\'on del borde $K = N$ y cota estricta $2e < a$ (\path{#3989}) \\
+8.571 & \path{#3990}--\path{#3995} & 6 & Identidades de trazas, cuarta potencia residual y cota $5e \le 2a$ (\path{#3995}) \\
+8.577 & \path{#4027}--\path{#4034} & 8 & Ventana bilateral $P < 4M < 1120 P^3$ y exclusi\'on exterior $a \le 2$ (\path{#4034}) \\
+\hline
+\end{tabular}
+\tablacaption{Desglose completo de la cadena certificada de 71 teoremas en Puente 3 unitario.}
+\end{center}
+
+La arquitectura interna del bloque 8.569 encadena el cierre directo (\path{#3963}--\path{#3965}), la partici\'on y reducci\'on residual (\path{#3966}--\path{#3969}) y el motor de trazas conjugadas (\path{#3970}--\path{#3972}):
+
+\begin{center}
+\footnotesize
+\begin{tabular}{|p{2.6cm}|p{2.3cm}|p{3.0cm}|p{5.8cm}|}
+\hline
+\textbf{Subbloque} & \textbf{Teoremas} & \textbf{Objeto clave} & \textbf{Mecanismo de cierre en 8.569} \\
+\hline
+\path{Posiciones8569} & \path{#3963}--\path{#3965} & \path{NormaDos} & Cierra las 48 ramas de \path{Grid} en fase directa \\
+\path{Residual8569} & \path{#3966}--\path{#3968} & \path{Particion}, \path{Match} & Extrae $k, n$ y cierra la fase directa gaussiana \\
+\path{Matriz8569} & \path{#3969} & \path{Pendiente} & Reduce \path{DatosN3} a la fase conjugada inversa \\
+\path{Traza8569} & \path{#3970} & \path{Alto}, \path{saltoAlto} & Separaci\'on universal $23 Q < 25 Q \le J Q$ \\
+\path{Inversa8569} & \path{#3971}--\path{#3972} & \path{Giro}, traza & Cierra las 48 ramas conjugadas bajo $2 n.m < k.m$ \\
+\hline
+\end{tabular}
+\tablacaption{Articulaci\'on exacta de los cinco m\'odulos de la Tanda 4 dentro del bloque 8.569.}
+\end{center}
+
+Para cualquier configuraci\'on de tipo \path{CFF} o \path{EFF} en $e = p^2 q^b r^c$ ($b, c \ge 1$), el conteo columna por columna en \path{DatosN3} arroja exactamente tres ejes coprimos con el centro (\path{numero s = 3}) y un cuarto eje con captura estrictamente parcial de $p$ ($e = 1$) y libertad total en $q$ y $r$:
+
+\begin{center}
+\small
+\begin{tabular}{|l|l|c|l|}
+\hline
+\textbf{Configuraci\'on} & \textbf{Categor\'ia} & \textbf{Ejes coprimos} & \textbf{Captura en el cuarto eje} \\
+\hline
+\path{I0:0000/0011/0101} & \path{CFF} & $3$ (\path{Puente 3}) & Esquina $l = 0$: $p$-parcial ($e = 1$), \path{Libre q, r} \\
+\path{I0:0000/0101/0110} & \path{CFF} & $3$ (\path{Puente 3}) & Esquina $l = 0$: $p$-parcial ($e = 1$), \path{Libre q, r} \\
+\path{I2:0000/0011/0101} & \path{EFF} & $3$ (\path{Puente 3}) & Borde $l = 2$: $p$-parcial ($e = 1$), \path{Libre q, r} \\
+\path{I2:0000/0101/0110} & \path{EFF} & $3$ (\path{Puente 3}) & Borde $l = 2$: $p$-parcial ($e = 1$), \path{Libre q, r} \\
+\hline
+\end{tabular}
+\tablacaption{Correspondencia exacta de las cuatro configuraciones \path{CFF} y \path{EFF} con \path{Puente 3} unitario.}
+\end{center}
+
+\section{Verificaci\'on aritm\'etica exacta en SymPy}
+Las identidades polin\'omicas, los m\'argenes estrictos y las evaluaciones exactas sobre ocho casos representativos fueron comprobados independientemente en SymPy con aritm\'etica entera exacta (\path{SYMPY_ALL_OK}).
+
+\begin{center}
+\footnotesize
+\begin{tabular}{|r|r|r|r|l|l|}
+\hline
+$K$ & $N$ & $x$ & $y$ & Norma compuesta & Estado \\
+\hline
+$5$ & $13$ & $-33$ & $56$ & $x^2+y^2 = 65^2$ & Verificado \\
+$5$ & $17$ & $13$ & $84$ & $x^2+y^2 = 85^2$ & Verificado \\
+$5$ & $25$ & $-75$ & $100$ & $x^2+y^2 = 125^2$ & Verificado \\
+$13$ & $17$ & $-21$ & $220$ & $x^2+y^2 = 221^2$ & Verificado \\
+$13$ & $25$ & $-253$ & $204$ & $x^2+y^2 = 325^2$ & Verificado \\
+$17$ & $25$ & $-87$ & $416$ & $x^2+y^2 = 425^2$ & Verificado \\
+$25$ & $29$ & $-333$ & $644$ & $x^2+y^2 = 725^2$ & Verificado \\
+$25$ & $37$ & $-43$ & $924$ & $x^2+y^2 = 925^2$ & Verificado \\
+\hline
+\end{tabular}
+\tablacaption{Evaluaci\'on aritm\'etica exacta en SymPy del Teorema \#3968 sobre ocho casos representativos.}
+\end{center}
+
+\section{Verificaci\'on formal en Lean 4.36.0 + Mathlib}
+El paquete autocontenido incluye los dos archivos Lean~4:
+\begin{itemize}
+\item Extracto puro: \path{Teorema3968DirectoGauss.lean}.
+\item M\'odulo verificado: \path{Teorema3968DirectoGaussVerificado.lean}.
+\end{itemize}
+Ambos compilaron en serie (\path{LEAN_NUM_THREADS=1}, \path{lean -j 1}) en Lean~4.36.0 + Mathlib~v4.36.0 con \path{EXIT_CODE = 0}, cero \path{sorry}, cero \path{sorryAx}, cero \path{native_decide} y \'unicamente axiomas est\'andar.
+
+\begin{center}
+\footnotesize
+\begin{tabular}{|p{4.4cm}|p{6.0cm}|p{4.0cm}|}
+\hline
+\textbf{Declaraci\'on Lean 4} & \textbf{Contenido matem\'atico} & \textbf{Axiomas (\path{#print axioms})} \\
+\hline
+\path{directoGauss} & Exclusi\'on incondicional de la fase directa gaussiana sobre \path{Particion}. & \path{propext, Classical.choice, Quot.sound} \\
+\path{motor1_no_anulacion_w} & Prueba exacta $w \neq 0$ desde $\gcd(P, x) = 1$ y $K \ge 25$. & \path{propext, Classical.choice, Quot.sound} \\
+\path{motor2_estricto_t} & Deducci\'on $|t| < K$ desde $t^2 + w^2 = K^2$ y $w \neq 0$. & \path{propext, Classical.choice, Quot.sound} \\
+\path{motor3_testigo_25} & Testigo exacto $|7| < 25 \land 7^2 + 24^2 = 25^2$. & \path{propext} \\
+\path{teorema_maestro_3968} & Teorema Maestro que cierra la fase directa desde \path{Particion}. & \path{propext, Classical.choice, Quot.sound} \\
+\hline
+\end{tabular}
+\tablacaption{Correspondencia formal y auditor\'ia de axiomas de \path{Teorema3968DirectoGaussVerificado.lean} en Lean 4.36.0 + Mathlib.}
+\end{center}
+
+\begin{thebibliography}{9}
+\bibitem{Bremner1999} A.~Bremner, \emph{On squares of squares}, Acta Arithmetica \textbf{88} (1999), 289--297.
+\bibitem{Cain2019} J.~Cain, \emph{Magic squares of squares}, arXiv:1908.03236 (2019).
+\bibitem{RomeYamagishi2021} N.~Rome y S.~Yamagishi, \emph{On the $3 \times 3$ magic square of squares problem}, 2021.
+\bibitem{AuelSinger2023} A.~Auel y N.~Singer, \emph{Magic squares of squares and rational points on surfaces}, 2023.
+\bibitem{MILOFormal} Proyecto MILO, \emph{M\'odulo formal} \path{FORMAL_N3/Residual8569.lean} (L130--L163), Honda, Tolima, 2026.
+\bibitem{MILODem} G.~A.~Rojas Avil\'es, \emph{Demostraci\'on Completa del Teorema \#3968 de MILO}, documento adjunto \path{Demostracion_Completa_Teorema_3968.pdf}, 31 de diciembre de 2026.
+\end{thebibliography}
+\end{document}
